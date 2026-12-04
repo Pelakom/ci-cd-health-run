@@ -64,8 +64,10 @@
 - [x] **Step 5: Validate workflow YAML and run the full test suite.** Expected: YAML parses and `python3 -m unittest discover -s tests -v` exits 0.
 - [x] **Step 6: Create the two repository Actions secrets** for `Pelakom/ci-cd-health-run` with the approved values, then verify only their names appear in `gh secret list`.
 - [x] **Step 7: Review the diff and commit the implementation** on `main`.
-- [ ] **Step 8: Push `main` to `origin`.** Expected: remote branch advances without force-push.
-- [ ] **Step 9: Manually trigger `health.yml` using `gh workflow run health.yml --ref main`, wait for that exact run to finish, and inspect its jobs.
-- [ ] **Step 10: Verify** the archived commit has author and committer `dfbro <191857745+dfbro@users.noreply.github.com>`, the current `reports-sample/` directory contains no more than 15 matching files, and the run's report/release was published. Record any target-health failure separately from workflow/publishing success.
+- [x] **Step 8: Push `main` to `origin`.** Expected: remote branch advances without force-push.
+- [x] **Step 9: Manually trigger `health.yml` using `gh workflow run health.yml --ref main`, wait for that exact run to finish, and inspect its jobs.
+- [x] **Step 10: Verify** the archived commit has author and committer `dfbro <191857745+dfbro@users.noreply.github.com>`, the current `reports-sample/` directory contains no more than 15 matching files, and the run's report/release was published. Record any target-health failure separately from workflow/publishing success.
+
+Verified: run `47348605419` (`workflow_dispatch`) completed successfully on `5b4efba`; all plan, target health, and publish jobs succeeded. The report commit was authored and committed as `dfbro <191857745+dfbro@users.noreply.github.com>`, the release was published with both assets, and `reports-sample/` contains two matching files (within the 15-file limit).
 
 **Commit message:** `feat(actions): retain 15 reports and configure archive identity`
