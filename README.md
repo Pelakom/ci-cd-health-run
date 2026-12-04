@@ -106,8 +106,12 @@ Open **Settings → Secrets and variables → Actions → New repository secret*
 | `MY_STAGING_KNOWN_HOSTS` | Verified OpenSSH known_hosts entries for the staging server |
 | `MY_CODESPACES_TOKEN` | A GitHub token belonging to the account that owns the Codespace |
 | `SECOND_ACCOUNT_TOKEN` | A token for the second account, when its targets are enabled |
+| `REPORT_COMMIT_USER_NAME` | Optional name recorded as the report commit author and committer |
+| `REPORT_COMMIT_USER_EMAIL` | Optional GitHub-associated email recorded as the report commit author and committer |
 
 For `secret:MY_RUNNER_KEY`, the repository secret name is **`MY_RUNNER_KEY`**, without the `secret:` prefix. Match the name in YAML to the name you create in GitHub. You can change these names without editing the workflow.
+
+Set `REPORT_COMMIT_USER_NAME` and `REPORT_COMMIT_USER_EMAIL` together, or leave both unset. When unset, archive commits keep the default GitHub Actions identity. These values customize commit metadata only; the workflow continues to authenticate API requests with `GITHUB_TOKEN`. Use an email associated with the GitHub account you want GitHub to attribute as the author.
 
 #### SSH authentication
 
@@ -279,7 +283,7 @@ The test suite uses local execution and mocked remote connections. Files in `rep
 
 Per-target failures do not cancel other target jobs. Connection diagnostics are summarized rather than publishing raw SSH/GH stderr. Collection jobs have a 15-minute limit, including image setup; individual probes retain the configured timeout of at most 600 seconds. Planning and publishing each have a 10-minute limit. Planning errors, cancellation, or a publishing failure can prevent release creation. The workflow supports up to 256 enabled targets, subject to GitHub Actions quotas. Local collection remains sequential.
 
-Reports inherit repository visibility and include server labels and process names. Known credential values are redacted, but custom probe output should be chosen with the report audience in mind. Each run creates a new release; automatic retention cleanup is not implemented.
+Reports inherit repository visibility and include server labels and process names. Known credential values are redacted, but custom probe output should be chosen with the report audience in mind. Each run creates a new release; automatic release cleanup is not implemented. The repository's Markdown sample directory is separately limited to the 15 newest reports.
 
 Checks capture health at the time of execution. The hourly schedule does not provide continuous monitoring or guarantee target availability. Codespaces remain subject to their idle timeout. See the [Codespaces lifecycle documentation](https://docs.github.com/en/codespaces/about-codespaces/understanding-the-codespace-lifecycle).
 
@@ -304,9 +308,14 @@ The file contains the same report as the release asset, including failed targets
 Manual runs on other branches also archive their report on the default branch.
 
 The publishing job uses the GitHub Contents API with its existing `contents: write`
-permission to create a single-file commit. It does not force-push or replace other
-files. Existing identical reports are left unchanged; different content at the same
+permission to create a single-file commit for each archived report or deleted old
+sample. It does not force-push or replace other files. Existing identical reports are
+left unchanged; different content at the same
 path is rejected. Branch conflicts are retried. Branch rules must allow the workflow
 token to make this commit; otherwise the archive step fails without bypassing them.
-Release publication remains enabled. Reports accumulate without automatic deletion.
+After archiving, the workflow retains the 15 newest matching files by numeric run ID
+and attempt, then deletes older files serially through the same API. These deletions
+remove files from the current default-branch tree but do not rewrite Git history or
+delete release assets. Release publication remains enabled and releases continue to
+accumulate independently.
 The workflow has no `push` trigger, so report commits do not start another health check.

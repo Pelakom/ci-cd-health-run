@@ -110,6 +110,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           REPORT_BRANCH: ${{ github.event.repository.default_branch }}
+          REPORT_COMMIT_USER_NAME: ${{ secrets.REPORT_COMMIT_USER_NAME }}
+          REPORT_COMMIT_USER_EMAIL: ${{ secrets.REPORT_COMMIT_USER_EMAIL }}
         run: python3 scripts/archive_report.py
       - name: Mark unhealthy run
         run: |
