@@ -12,6 +12,7 @@ on:
     - cron: '29 * * * *'
     - cron: '37 * * * *'
     - cron: '56 * * * *'
+permissions:
   contents: read
 concurrency:
   group: server-health
