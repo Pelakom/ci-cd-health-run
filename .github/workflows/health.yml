@@ -2,14 +2,16 @@ name: CI/CD Runner Health Report
 on:
   workflow_dispatch:
   schedule:
+    - cron: '11,48 0,5,10,15,20 * * *'
+    - cron: '19,43 1,6,11,16,21 * * *'
+    - cron: '7,39 2,7,12,17,22 * * *'
+    - cron: '23,52 3,8,13,18,23 * * *'
+    - cron: '13,46 4,9,14,19 * * *'
+    - cron: '3 * * * *'
     - cron: '17 * * * *'
-    - cron: '*/41 * * * *'
-    - cron: '11,50 0,5,10,15,20 * * *'
-    - cron: '43 1,6,11,16,21 * * *'
-    - cron: '27 2,7,12,17,22 * * *'
-    - cron: '29 3,8,13,18,23 * * *'
-    - cron: '13 4,9,14,19 * * *'
-permissions:
+    - cron: '29 * * * *'
+    - cron: '37 * * * *'
+    - cron: '56 * * * *'
   contents: read
 concurrency:
   group: server-health
