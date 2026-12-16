@@ -10,6 +10,7 @@ on:
     - cron: '3,31 1,9,21,23 * * *'
     - cron: '17,32 0,2,8,10,20,22 * * *'
     - cron: '29,58 3,7,11,12,19 * * *'
+permissions:
   contents: read
 concurrency:
   group: server-health
